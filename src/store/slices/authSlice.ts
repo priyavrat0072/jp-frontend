@@ -93,6 +93,11 @@ const authSlice = createSlice({
         setUser(state , action : PayloadAction<User | null>){
             state.user = action.payload
         },
+        updateUserFields(state, action: PayloadAction<Partial<User>>) {
+            if (state.user) {
+                state.user = { ...state.user, ...action.payload };
+            }
+        },
         clearAuthError(state){
             state.error = null;
         }
@@ -142,5 +147,5 @@ const authSlice = createSlice({
         })
     }
 })
-export const {logout ,setUser ,clearAuthError} = authSlice.actions
+export const {logout ,setUser, updateUserFields ,clearAuthError} = authSlice.actions
 export default authSlice.reducer

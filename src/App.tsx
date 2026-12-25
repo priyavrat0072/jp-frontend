@@ -9,17 +9,25 @@ import { useAppDispatch } from "./store/hooks";
 import { fetchCurrentUser } from "./store/slices/authSlice";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import SeekerProfilePage from "./pages/SeekerProfilePage";
+import JobsPage from "./pages/JobsPage";
+import JobDetailsPage from "./pages/JobDetailsPage";
+import MyApplicationsPage from "./pages/MyApplicationsPage";
+import CompanyProfilePage from "./pages/CompanyProfilePage";
+import PostJobPage from "./pages/PostJobPage";
+import EmployerDashboardPage from "./pages/EmployerDashboardPage";
+import JobApplicantsPage from "./pages/JobApplicantsPage";
 
-function RoutePlaceholder({title}:{title:string}){
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-      <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
-      <p className="mt-2 text-sm text-gray-500">
-        Scheduled for the next build block.
-      </p>
-    </div>
-  );
-}
+// function RoutePlaceholder({title}:{title:string}){
+//   return (
+//     <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+//       <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+//       <p className="mt-2 text-sm text-gray-500">
+//         Scheduled for the next build block.
+//       </p>
+//     </div>
+//   );
+// }
 
 export default function App(){
 
@@ -41,35 +49,42 @@ export default function App(){
 
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
-          <Route
-          path="/jobs"
-          element={<RoutePlaceholder title="Job Board"/>}
-          />
+          <Route path="/jobs" element={<JobsPage />} />
+          <Route path="/jobs/:id" element={<JobDetailsPage />} />
+
           {/* Seeker Protected Route */}
           <Route element={<ProtectedRoute allowedRoles={["seeker"]}/> }>
           <Route 
             path="/seeker/applications"
-            element={<RoutePlaceholder title="My Applications"/>}
+            element={<MyApplicationsPage/>}
           />
           <Route
             path="/seeker/profile"
-            element={<RoutePlaceholder title="Seeker Profile"/>}
+            element={<SeekerProfilePage/>}
           />
           </Route>
 
-          {/* Employer Protected Routes */}
-          <Route element={<ProtectedRoute allowedRoles={["employer"]}/>}>
-            <Route 
+    {/* Employer Protected Routes */}
+          <Route element={<ProtectedRoute allowedRoles={["employer"]} />}>
+            <Route
               path="/employer/dashboard"
-              element={<RoutePlaceholder title = "Employer Dashboard"/>}
+              element={<EmployerDashboardPage/>}
             />
             <Route
               path="/employer/post-job"
-              element={<RoutePlaceholder title="Post a Job"/>}
+              element={<PostJobPage />}
             />
-            <Route 
-            path="/employer/company"
-            element={<RoutePlaceholder title="Company Profile"/>}
+            <Route
+              path="/employer/jobs/:id/edit"
+              element={<PostJobPage />}
+            />
+            <Route
+              path="/employer/jobs/:jobId/applicants"
+              element={<JobApplicantsPage />}
+            />
+            <Route
+              path="/employer/company"
+              element={<CompanyProfilePage />}
             />
           </Route>
 

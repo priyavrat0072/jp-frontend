@@ -5,14 +5,18 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  phone ?: string;
   avatarUrl?: string;
   headline?: string;
+  bio ?: string;
   location?: string;
   skills?: string[];
   experience?: string;
   education?: string;
   resumeUrl?: string;
-  company?: string;
+  company?: string | Company;
+  createdAt ?: string;
+  updatedAt ?: string;
 }
 
 export interface Company {
@@ -65,11 +69,52 @@ export type ApplicationStatus =
 
 export interface Application {
   _id: string;
-  job: string | Job;
-  applicant: string | User;
+  job:
+    | string
+    | (Pick<
+        Job,
+        | "_id"
+        | "title"
+        | "location"
+        | "jobType"
+        | "experienceLevel"
+        | "status"
+        | "company"
+      > &
+        Partial<Job>);
+  applicant: string | (Pick<User, "_id" | "name" | "email"> & Partial<User>);
   resumeUrl: string;
   coverNote?: string;
   status: ApplicationStatus;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface RecommendedJob extends Job {
+  matchScore: number;
+  matchedSkills: string[];
+  totalJobSkills: number;
+  locationMatch: boolean;
+}
+
+export interface JobsResponse {
+  success: boolean;
+  count: number;
+  total: number;
+  page: number;
+  pages: number;
+  jobs: Job[];
+}
+
+export interface RecommendedJobsResponse {
+  success: boolean;
+  count: number;
+  hasSkills: boolean;
+  message?: string;
+  jobs: RecommendedJob[];
+}
+
+export interface JobResponse {
+  success: boolean;
+  job: Job;
 }

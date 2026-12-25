@@ -18,9 +18,14 @@ api.interceptors.request.use((config)=>{
 api.interceptors.response.use(
     (response) => response,
     (error)=>{
-        if(error.response ?. status === 401){
-            localStorage.removeItem("token");
-        }
+    const requestUrl = error.config?.url || "";
+    const isCredentialCheck =
+      requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/update-password");
+
+    if (error.response?.status === 401 && !isCredentialCheck) {
+      localStorage.removeItem("token");
+    }
         return Promise.reject(error)
     }
 )
